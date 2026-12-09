@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Reports · SpendWise{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">UNDERSTAND YOUR SPENDING</p><h1>Reports</h1><p class="muted">Category and month-wise summaries of your transactions.</p></div><a class="btn btn-light" href="{{ url_for('dashboard') }}">Back to dashboard</a></div>
+<div class="two-col">
+  <section class="panel"><h2>Expenses by category</h2>
+    {% if categories %}<canvas id="categoryReport"></canvas>{% else %}<p class="muted">No expense data yet.</p>{% endif %}
+  </section>
+  <section class="panel"><h2>Monthly overview</h2>
+    {% if monthly %}<canvas id="monthlyReport"></canvas>{% else %}<p class="muted">No transaction data yet.</p>{% endif %}
+  </section>
+</div>
+{% if categories %}<script>
+new Chart(document.getElementById('categoryReport'), {type:'pie',data:{labels:{{ categories|map(attribute='category')|list|tojson }},datasets:[{data:{{ categories|map(attribute='total')|list|tojson }} }]},options:{plugins:{legend:{position:'bottom'}}}});
+</script>{% endif %}
+{% if monthly %}<script>
+new Chart(document.getElementById('monthlyReport'), {type:'bar',data:{labels:{{ monthly|map(attribute='month')|list|tojson }},datasets:[{label:'Income',data:{{ monthly|map(attribute='income')|list|tojson }}},{label:'Expenses',data:{{ monthly|map(attribute='expenses')|list|tojson }} }]},options:{responsive:true}});
+</script>{% endif %}
+{% endblock %}
