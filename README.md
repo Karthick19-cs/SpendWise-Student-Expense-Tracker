@@ -14,6 +14,17 @@ A beginner-to-intermediate full-stack web application built with Python Flask, M
 - Monthly income/expense report
 - Responsive layout
 
+## Screenshots
+
+### Dashboard
+![Dashboard](static/Screenshots/Dashboard.png)
+
+### Transaction History
+![Transactions](static/Screenshots/Transactions.png)
+
+### Reports
+![Reports](static/Screenshots/Reports.png)
+
 ## Requirements
 - Python 3.10+
 - MySQL Server
